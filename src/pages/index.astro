@@ -240,3 +240,16 @@ body{min-width:320px;background:radial-gradient(ellipse at 10% 24%,rgba(113,76,4
 .activity-row:first-child .form-button{margin-top:16px;min-height:48px;padding:0 18px;font-size:12px;box-shadow:none}
 @media(max-width:760px){.activity-row:first-child{grid-template-columns:minmax(100px,.8fr) 1.2fr;grid-template-rows:auto;min-height:195px;padding:0}.activity-row:first-child .activity-photo{grid-column:1;grid-row:1;width:100%;height:auto;min-height:0;aspect-ratio:1/1;align-self:center}.activity-row:first-child .activity-day{grid-column:2;grid-row:1;align-self:start;padding:16px 14px 0}.activity-row:first-child .activity-main{grid-column:2;grid-row:1;align-self:stretch;justify-content:center;padding:50px 14px 14px}.activity-row:first-child .activity-main h3{font-size:19px}.activity-row:first-child .form-button{margin-top:12px;min-height:44px;padding-inline:12px;font-size:10px}}
 </style>
+<style is="global">
+/* Compact vertical activity cards: photo, schedule, title, optional form link. */
+.activity-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.activity-row,.activity-row:first-child{grid-column:auto;display:flex;flex-direction:column;min-width:0;min-height:0;gap:0;padding:0 0 14px;align-items:stretch}
+.activity-row .activity-photo,.activity-row:first-child .activity-photo{order:0;width:min(100%,240px);height:auto;min-height:0;aspect-ratio:1/1;align-self:center;margin:0 auto}
+.activity-row .activity-day,.activity-row:first-child .activity-day{order:1;grid-column:auto;grid-row:auto;align-self:stretch;padding:13px 16px 0}
+.activity-row .activity-main,.activity-row:first-child .activity-main{order:2;grid-column:auto;grid-row:auto;align-self:stretch;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0;padding:3px 16px 0;min-width:0}
+.activity-row .activity-main h3,.activity-row:first-child .activity-main h3{font-size:20px;line-height:1.25}
+.activity-row .form-button,.activity-row:first-child .form-button{margin-top:12px;min-height:42px;padding:0 14px;font-size:10px;gap:12px;box-shadow:none}
+.activity-row:last-child:nth-child(3n + 2){grid-column:2}
+@media(max-width:900px){.activity-list{grid-template-columns:repeat(2,minmax(0,1fr))}.activity-row:last-child:nth-child(3n + 2){grid-column:auto}}
+@media(max-width:600px){.activity-list{grid-template-columns:1fr;gap:12px}.activity-row .activity-photo,.activity-row:first-child .activity-photo{width:min(100%,220px)}.activity-row .activity-main h3,.activity-row:first-child .activity-main h3{font-size:19px}}
+</style>
