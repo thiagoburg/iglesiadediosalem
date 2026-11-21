@@ -24,8 +24,8 @@ const activities = [
   { day: 'DOMINGO', time: '19:30', title: 'Celebración Familiar', image: photos.community, alt: 'Comunidad compartiendo un encuentro' },
 ];
 const address = 'Avenida San Martín 668, Leandro N. Alem, Misiones, Argentina';
-const mapPlaceUrl = 'https://www.google.com/maps/place/Iglesia+De+Dios/@-27.6007034,-55.3299438,17z/data=!4m14!1m7!3m6!1s0x94f886095b6fcec1:0x4e875c31cdffa055!2sAv.+San+Mart%C3%ADn+668,+N3317+Leandro+N.+Alem,+Misiones!3b1!8m2!3d-27.6007034!4d-55.3299438!3m5!1s0x94f8860946adf799:0xbf542888efb95733!8m2!3d-27.5998875!4d-55.3298598!16s%2Fg%2F11f_bzys49?entry=ttu';
-const mapEmbedUrl = 'https://maps.google.com/maps?q=-27.5998875,-55.3298598&z=17&output=embed';
+const mapPlaceUrl = 'https://www.google.com/maps/place/Iglesia+De+Dios/@-27.5998827,-55.3324347,17z/data=!3m1!4b1!4m6!3m5!1s0x94f8860946adf799:0xbf542888efb95733!8m2!3d-27.5998875!4d-55.3298598!16s%2Fg%2F11f_bzys49?hl=en-US&entry=ttu&g_ep=EgoyMDI2MTExOC4xIKXMDSoASAFQAw%3D%3D';
+const mapEmbedUrl = `${mapPlaceUrl}&output=embed`;
 ---
 
 <!doctype html>
@@ -198,7 +198,7 @@ body{min-width:320px;background:radial-gradient(ellipse at 10% 24%,rgba(113,76,4
 .pastor-row h3{font-size:27px;line-height:1.3}
 .activity-row:first-child{min-height:310px;grid-template-rows:auto 1fr auto}
 .activity-row:first-child .activity-main{grid-row:2;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
-.activity-row:first-child .prayer-form-embed{display:none}
+
 .form-button{margin-top:12px;min-height:52px;padding:0 21px;font-size:14px;box-shadow:0 10px 26px rgba(0,0,0,.16)}
 @media(max-width:900px){.pastor-row{grid-template-columns:120px 1fr;min-height:150px}.pastor-row img{width:120px;height:120px}.pastor-row h3{font-size:23px}}
 @media(max-width:760px){.intro-copy h2{font-size:clamp(44px,9.5vw,60px)}.intro-copy>p.intro-lead{font-size:21px}.intro-copy>p:not(.intro-lead){font-size:15px}.mission-grid{grid-template-columns:1fr}.mission-grid p{font-size:16px}.pastor-row{grid-template-columns:108px 1fr;min-height:132px}.pastor-row img{width:108px;height:108px}.pastor-row h3{font-size:22px}.activity-row:first-child{min-height:0;grid-template-rows:180px auto auto}.activity-row:first-child .activity-main{grid-row:3}.activity-row:first-child .form-button{margin-bottom:16px}}
@@ -224,4 +224,17 @@ body{min-width:320px;background:radial-gradient(ellipse at 10% 24%,rgba(113,76,4
 .prayer-form-embed iframe{display:block;width:100%;height:100%;border:1px solid rgba(246,240,229,.18);border-radius:12px;background:#f8f7f4}
 .activity-row:first-child .form-button{display:none}
 @media(max-width:760px){.activity-row:first-child{min-height:0;grid-template-rows:180px auto auto}.activity-row:first-child .activity-main{grid-column:1;grid-row:3;display:grid;grid-template-columns:1fr;grid-template-rows:auto auto auto;padding:0 16px 16px}.activity-row:first-child .activity-main h3{grid-column:1;grid-row:1}.activity-row:first-child .activity-main p{grid-column:1;grid-row:2}.activity-row:first-child .activity-main .prayer-form-embed{grid-column:1;grid-row:3;height:300px;margin-top:8px}.map-wrap{border-radius:0}}
+</style><style is="global">
+.activity-photo{width:100%;height:auto;min-height:0;aspect-ratio:1/1;align-self:center;overflow:hidden}
+.activity-photo img{display:block;width:100%;height:100%;aspect-ratio:1/1;object-fit:cover}
+.activity-row:not(:first-child){grid-template-columns:minmax(210px,1fr) minmax(0,1.2fr);min-height:0}
+.activity-row:first-child{min-height:370px;grid-template-columns:minmax(280px,.9fr) minmax(0,1.8fr);grid-template-rows:auto 1fr auto}
+.activity-row:first-child .activity-photo{grid-column:1;grid-row:1/4;width:100%;height:auto;aspect-ratio:1/1;min-height:0}
+.activity-row:first-child .activity-main{grid-column:2;grid-row:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.82fr);grid-template-rows:auto auto 1fr;align-items:center;column-gap:24px}
+.activity-row:first-child .activity-main h3{grid-column:1;grid-row:1;align-self:end}
+.activity-row:first-child .activity-main p{grid-column:1;grid-row:2;align-self:start}
+.activity-row:first-child .activity-main .prayer-form-embed{display:block;grid-column:2;grid-row:1/4;width:100%;height:250px;margin:0;padding:0;align-self:center}
+.activity-row:first-child .activity-main .prayer-form-embed iframe{width:100%;height:100%;display:block;border:1px solid rgba(246,240,229,.2);border-radius:10px;background:#f8f7f4}
+@media(max-width:760px){.activity-row:not(:first-child),.activity-row:first-child{grid-template-columns:minmax(100px,.8fr) 1.2fr;min-height:195px}.activity-photo{width:100%;height:auto;min-height:0;aspect-ratio:1/1}.activity-row:first-child{grid-template-rows:auto auto auto;min-height:0}.activity-row:first-child .activity-photo{grid-column:1/-1;grid-row:1;width:min(100%,340px);justify-self:center}.activity-row:first-child .activity-day{grid-column:1/-1;grid-row:2}.activity-row:first-child .activity-main{grid-column:1/-1;grid-row:3;display:grid;grid-template-columns:1fr;grid-template-rows:auto auto auto;padding:0 16px 16px}.activity-row:first-child .activity-main h3{grid-column:1;grid-row:1}.activity-row:first-child .activity-main p{grid-column:1;grid-row:2}.activity-row:first-child .activity-main .prayer-form-embed{grid-column:1;grid-row:3;height:300px;margin-top:8px}}
+@media(max-width:390px){.activity-row:not(:first-child){grid-template-columns:90px 1fr}.activity-row:not(:first-child) .activity-photo{width:90px;height:90px}}
 </style>
