@@ -232,7 +232,7 @@ body{min-width:320px;background:radial-gradient(ellipse at 10% 24%,rgba(113,76,4
 </style>
 <style is="global">
 /* The prayer activity follows the same card grid and square image as the others. */
-.activity-row:first-child{min-height:0;grid-template-columns:minmax(210px,1fr) minmax(0,1.2fr);grid-template-rows:auto;align-items:stretch;padding:0}
+.activity-row:first-child{grid-column:auto;min-height:0;grid-template-columns:minmax(210px,1fr) minmax(0,1.2fr);grid-template-rows:auto;align-items:stretch;padding:0}
 .activity-row:first-child .activity-photo{grid-column:1;grid-row:1;width:100%;height:auto;min-height:0;aspect-ratio:1/1;align-self:stretch}
 .activity-row:first-child .activity-day{grid-column:2;grid-row:1;align-self:start;padding:22px 24px 0}
 .activity-row:first-child .activity-main{grid-column:2;grid-row:1;align-self:stretch;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:58px 24px 22px;min-width:0}
