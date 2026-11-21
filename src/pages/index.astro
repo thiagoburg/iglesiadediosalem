@@ -244,10 +244,12 @@ body{min-width:320px;background:radial-gradient(ellipse at 10% 24%,rgba(113,76,4
 /* Horizontal activity rows, stacked vertically in one list. */
 .activity-list{display:grid;grid-template-columns:1fr;gap:12px;margin-top:34px;border:0}
 .activity-row,.activity-row:first-child{grid-column:auto;display:grid;grid-template-columns:180px minmax(0,1fr);grid-template-rows:auto 1fr;align-items:center;column-gap:22px;min-height:180px;padding:9px 16px;border:1px solid var(--line)}
+.activity-row:not(:first-child){grid-template-columns:180px minmax(0,1fr)}
 .activity-row .activity-photo,.activity-row:first-child .activity-photo{grid-column:1;grid-row:1/3;order:0;width:160px;height:160px;min-height:0;aspect-ratio:1/1;align-self:center;margin:0;justify-self:center}
 .activity-row .activity-day,.activity-row:first-child .activity-day{grid-column:2;grid-row:1;order:1;align-self:end;padding:0;color:#d7aa83}
 .activity-row .activity-main,.activity-row:first-child .activity-main{grid-column:2;grid-row:2;order:2;align-self:start;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0;padding:3px 0 0;min-width:0}
 .activity-row .activity-main h3,.activity-row:first-child .activity-main h3{font-size:21px;line-height:1.25}
 .activity-row .form-button,.activity-row:first-child .form-button{margin-top:10px;min-height:42px;padding:0 16px;font-size:11px;gap:12px;box-shadow:none}
-@media(max-width:600px){.activity-row,.activity-row:first-child{grid-template-columns:108px minmax(0,1fr);column-gap:14px;min-height:124px;padding:8px}.activity-row .activity-photo,.activity-row:first-child .activity-photo{width:100px;height:100px}.activity-row .activity-main h3,.activity-row:first-child .activity-main h3{font-size:18px}.activity-row .form-button,.activity-row:first-child .form-button{min-height:40px;padding-inline:11px;font-size:10px}}
+@media(max-width:760px){.activity-row:not(:first-child){grid-template-columns:108px minmax(0,1fr)}}
+@media(max-width:600px){.activity-row,.activity-row:first-child{grid-template-columns:108px minmax(0,1fr);column-gap:14px;min-height:124px;padding:8px}.activity-row:not(:first-child){grid-template-columns:108px minmax(0,1fr)}.activity-row .activity-photo,.activity-row:first-child .activity-photo{width:100px;height:100px}.activity-row .activity-main h3,.activity-row:first-child .activity-main h3{font-size:18px}.activity-row .form-button,.activity-row:first-child .form-button{min-height:40px;padding-inline:11px;font-size:10px}}
 </style>
