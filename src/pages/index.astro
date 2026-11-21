@@ -17,7 +17,7 @@ const socialLinks = [
   { label: 'Facebook', href: 'https://www.facebook.com/iglesiadediosalem.oficial' },
 ];
 const activities = [
-  { day: 'MIÉRCOLES', time: '20:00', title: 'Oración Congregacional', image: photos.worship, alt: 'Espacio de reunión y oración', note: 'Compartí tu pedido para que podamos acompañarte en oración.', formEmbed: 'https://docs.google.com/forms/d/e/1FAIpQLScfHPmryzyAW7rJQKzotsBgTAPkr8Rp5iVd9i3uKJBOT8zcZg/viewform?embedded=true' },
+  { day: 'MIÉRCOLES', time: '20:00', title: 'Oración Congregacional', image: photos.worship, alt: 'Espacio de reunión y oración', note: 'Compartí tu pedido para que podamos acompañarte en oración.', formUrl: 'https://forms.gle/72Ui7JaR5qLq5e1A8' },
   { day: 'VIERNES', time: '19:30', title: 'Reunión de Adolescentes', image: photos.young, alt: 'Jóvenes compartiendo en comunidad' },
   { day: 'SÁBADO', time: '09:00', title: 'Escuela Bíblica para Niños', image: photos.kids, alt: 'Niños disfrutando de una actividad' },
   { day: 'SÁBADO', time: '20:00', title: 'Reunión de Jóvenes', image: photos.young, alt: 'Grupo de jóvenes reunido' },
@@ -78,7 +78,7 @@ const mapEmbedUrl = 'https://maps.google.com/maps?q=-27.5998875,-55.3298598&z=17
         </div>
       </section>
 
-      <section class="activities section-pad" id="actividades"><div class="wrap"><div class="section-heading reveal"><div><div class="eyebrow"><span></span> SIEMPRE HAY UN MOMENTO</div><h2>Nos encontramos<br /><em>durante la semana.</em></h2></div><p>Un espacio para compartir, aprender y celebrar. <strong>Te esperamos.</strong></p></div><div class="activity-list">{activities.map((activity, i) => <article class="activity-row reveal"><div class="activity-photo"><img src={activity.image} alt={activity.alt} loading="lazy" /></div><div class="activity-day">{activity.day}<span>{activity.time} HS</span></div><div class="activity-main"><h3>{activity.title}</h3>{activity.note && <p>{activity.note}</p>}{activity.formUrl && <a class="form-button" href={activity.formUrl} target="_blank" rel="noreferrer">Dejanos tu pedido de oración <span>↗</span></a>}{activity.formEmbed && <div class="prayer-form-embed"><iframe title="Formulario de pedidos de oración" src={activity.formEmbed} loading="lazy"></iframe></div>}</div></article>)}</div></div></section>
+      <section class="activities section-pad" id="actividades"><div class="wrap"><div class="section-heading reveal"><div><div class="eyebrow"><span></span> SIEMPRE HAY UN MOMENTO</div><h2>Nos encontramos<br /><em>durante la semana.</em></h2></div><p>Un espacio para compartir, aprender y celebrar. <strong>Te esperamos.</strong></p></div><div class="activity-list">{activities.map((activity, i) => <article class="activity-row reveal"><div class="activity-photo"><img src={activity.image} alt={activity.alt} loading="lazy" /></div><div class="activity-day">{activity.day}<span>{activity.time} HS</span></div><div class="activity-main"><h3>{activity.title}</h3>{activity.note && <p>{activity.note}</p>}{activity.formUrl && <a class="form-button" href={activity.formUrl} target="_blank" rel="noreferrer">Dejanos tu pedido de oración <span>↗</span></a>}</div></article>)}</div></div></section>
 
       <section class="contact section-pad" id="encontranos"><div class="wrap"><div class="contact-heading reveal"><div class="eyebrow"><span></span> NOS ENCANTARÍA CONOCERTE</div><h2>Hay un lugar<br /><em>para vos.</em></h2><p>Te esperamos en Avenida San Martín 668, Leandro N. Alem.</p></div><div class="contact-grid reveal"><div class="contact-details"><div class="contact-item"><span>ENCONTRANOS</span><address>{address}</address></div><div class="contact-item"><span>SEGUINOS</span><div class="social-links">{socialLinks.map(({ label, href }) => <a href={href} target="_blank" rel="noreferrer">{label}</a>)}</div></div></div><div class="map-wrap"><iframe title="Mapa de Iglesia de Dios, Avenida San Martín 668, Leandro N. Alem" src={mapEmbedUrl} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><a class="map-open" href={mapPlaceUrl} target="_blank" rel="noreferrer">ABRIR EN GOOGLE MAPS ↗</a></div></div></div></section>
     </main>
@@ -183,4 +183,23 @@ body{min-width:320px;background:radial-gradient(ellipse at 10% 24%,rgba(113,76,4
 .map-open{z-index:1}
 @media(max-width:900px){.footer-main{grid-template-columns:1fr auto;gap:20px 28px}.footer-nav{grid-column:1/-1;grid-row:2;justify-content:flex-start;flex-wrap:wrap}.footer-copyright{justify-self:end}.pastor-row{grid-template-columns:108px 1fr;min-height:140px}.pastor-row img{width:108px;height:108px}}
 @media(max-width:760px){.footer{padding:20px 0}.footer-main{grid-template-columns:1fr;gap:17px}.footer-nav{grid-column:auto;grid-row:auto;justify-content:flex-start;gap:14px 20px}.footer-copyright{justify-self:start;white-space:normal}.pastor-row{grid-template-columns:92px 1fr;min-height:120px;padding:12px;gap:16px}.pastor-row img{width:92px;height:92px}.pastor-row h3{font-size:21px}.activity-row:first-child{grid-template-columns:1fr;grid-template-rows:180px auto auto;min-height:0}.activity-row:first-child .activity-photo{grid-column:1;grid-row:1;min-height:180px}.activity-row:first-child .activity-day{grid-column:1;grid-row:2;padding:17px 16px 0}.activity-row:first-child .activity-main{grid-column:1;grid-row:3;padding:0 16px 0}.activity-row:first-child .activity-main{grid-column:1;grid-row:3;display:flex;flex-direction:column;padding:0 16px 14px}.activity-row:first-child .prayer-form-embed{grid-column:1;grid-row:4;height:480px;margin-top:12px;padding:0 12px 14px}.prayer-form-embed iframe{height:480px}.map-wrap{height:330px}}
+</style><style is="global">
+.intro-grid{align-items:stretch}
+.intro-copy{min-height:100%;display:flex;flex-direction:column;justify-content:space-between}
+.intro-copy h2{font-size:clamp(54px,5.4vw,72px);line-height:1.06;margin:24px 0 22px}
+.intro-copy>p.intro-lead{font-size:23px;line-height:1.45;margin-bottom:14px}
+.intro-copy>p:not(.intro-lead){font-size:16px;line-height:1.85;margin-bottom:22px}
+.mission-grid{gap:16px;margin-top:auto}
+.mission-grid article{padding:20px}
+.mission-grid article>span{font-size:11px;letter-spacing:.13em}
+.mission-grid p{font-size:18px;line-height:1.65}
+.pastor-row{grid-template-columns:148px 1fr;min-height:184px;padding:16px}
+.pastor-row img{width:148px;height:148px;border-radius:14px}
+.pastor-row h3{font-size:27px;line-height:1.3}
+.activity-row:first-child{min-height:310px;grid-template-rows:auto 1fr auto}
+.activity-row:first-child .activity-main{grid-row:2;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.activity-row:first-child .prayer-form-embed{display:none}
+.form-button{margin-top:12px;min-height:52px;padding:0 21px;font-size:14px;box-shadow:0 10px 26px rgba(0,0,0,.16)}
+@media(max-width:900px){.pastor-row{grid-template-columns:120px 1fr;min-height:150px}.pastor-row img{width:120px;height:120px}.pastor-row h3{font-size:23px}}
+@media(max-width:760px){.intro-copy h2{font-size:clamp(44px,9.5vw,60px)}.intro-copy>p.intro-lead{font-size:21px}.intro-copy>p:not(.intro-lead){font-size:15px}.mission-grid{grid-template-columns:1fr}.mission-grid p{font-size:16px}.pastor-row{grid-template-columns:108px 1fr;min-height:132px}.pastor-row img{width:108px;height:108px}.pastor-row h3{font-size:22px}.activity-row:first-child{min-height:0;grid-template-rows:180px auto auto}.activity-row:first-child .activity-main{grid-row:3}.activity-row:first-child .form-button{margin-bottom:16px}}
 </style>
