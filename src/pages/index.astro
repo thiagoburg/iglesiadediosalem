@@ -17,7 +17,7 @@ const socialLinks = [
   { label: 'Facebook', href: 'https://www.facebook.com/iglesiadediosalem.oficial' },
 ];
 const activities = [
-  { day: 'MIÉRCOLES', time: '20:00', title: 'Reunión de Oración', image: photos.worship, alt: 'Espacio de reunión y oración', formEmbed: 'https://docs.google.com/forms/d/e/1FAIpQLScfHPmryzyAW7rJQKzotsBgTAPkr8Rp5iVd9i3uKJBOT8zcZg/viewform?embedded=true' },
+  { day: 'MIÉRCOLES', time: '20:00', title: 'Reunión de Oración', image: photos.worship, alt: 'Espacio de reunión y oración', formUrl: 'https://forms.gle/72Ui7JaR5qLq5e1A8' },
   { day: 'VIERNES', time: '19:30', title: 'Reunión de Adolescentes', image: photos.young, alt: 'Jóvenes compartiendo en comunidad' },
   { day: 'SÁBADO', time: '09:00', title: 'Escuela Bíblica para Niños', image: photos.kids, alt: 'Niños disfrutando de una actividad' },
   { day: 'SÁBADO', time: '20:00', title: 'Reunión de Jóvenes', image: photos.young, alt: 'Grupo de jóvenes reunido' },
@@ -25,9 +25,8 @@ const activities = [
 ];
 const address = 'Avenida San Martín 668, Leandro N. Alem, Misiones, Argentina';
 const mapPlaceUrl = 'https://www.google.com/maps/place/Iglesia+De+Dios/@-27.5998827,-55.3324347,17z/data=!3m1!4b1!4m6!3m5!1s0x94f8860946adf799:0xbf542888efb95733!8m2!3d-27.5998875!4d-55.3298598!16s%2Fg%2F11f_bzys49?hl=en-US&entry=ttu&g_ep=EgoyMDI2MTExOC4xIKXMDSoASAFQAw%3D%3D';
-// Google Maps place pages refuse to load inside an iframe. Use its embed endpoint
-// with the place coordinates from the church's exact Maps listing instead.
-const mapEmbedUrl = 'https://maps.google.com/maps?q=Iglesia%20De%20Dios%2C%20Leandro%20N.%20Alem%2C%20Misiones&ll=-27.5998875%2C-55.3298598&z=17&output=embed';
+// Keep the preview centered on the church coordinates; open the exact Maps listing on click.
+const mapEmbedUrl = 'https://maps.google.com/maps?ll=-27.5998875%2C-55.3298598&z=17&output=embed';
 ---
 
 <!doctype html>
@@ -80,9 +79,9 @@ const mapEmbedUrl = 'https://maps.google.com/maps?q=Iglesia%20De%20Dios%2C%20Lea
         </div>
       </section>
 
-      <section class="activities section-pad" id="actividades"><div class="wrap"><div class="section-heading reveal"><div><div class="eyebrow"> SIEMPRE HAY UN MOMENTO</div><h2>Nos encontramos<br /><em>durante la semana.</em></h2></div></div><div class="activity-list">{activities.map((activity, i) => <article class="activity-row reveal"><div class="activity-photo"><img src={activity.image} alt={activity.alt} loading="lazy" /></div><div class="activity-day">{activity.day}<span>{activity.time} HS</span></div><div class="activity-main"><h3>{activity.title}</h3>{activity.note && <p>{activity.note}</p>}{activity.formEmbed && <div class="prayer-form-embed"><iframe title="Formulario de pedidos de oración" src={activity.formEmbed} loading="lazy"></iframe></div>}</div></article>)}</div></div></section>
+      <section class="activities section-pad" id="actividades"><div class="wrap"><div class="section-heading reveal"><div><div class="eyebrow"> SIEMPRE HAY UN MOMENTO</div><h2>Nos encontramos<br /><em>durante la semana.</em></h2></div></div><div class="activity-list">{activities.map((activity) => <article class="activity-row reveal"><div class="activity-photo"><img src={activity.image} alt={activity.alt} loading="lazy" /></div><div class="activity-day">{activity.day}<span>{activity.time} HS</span></div><div class="activity-main"><h3>{activity.title}</h3>{activity.note && <p>{activity.note}</p>}{activity.formUrl && <a class="button button-light form-button" href={activity.formUrl} target="_blank" rel="noreferrer">Dejanos tu pedido de oración <span aria-hidden="true">↗</span></a>}</div></article>)}</div></div></section>
 
-      <section class="contact section-pad" id="encontranos"><div class="wrap"><div class="contact-heading reveal"><div class="eyebrow"> NOS ENCANTARÍA CONOCERTE</div><h2>Hay un lugar<br /><em>para vos.</em></h2></div><div class="contact-grid reveal"><div class="contact-details"><div class="contact-item"><span>ENCONTRANOS</span><address>{address}</address></div><div class="contact-item"><span>SEGUINOS</span><div class="social-links">{socialLinks.map(({ label, href }) => <a href={href} target="_blank" rel="noreferrer">{label}</a>)}</div></div></div><div class="map-area"><div class="map-wrap"><iframe title="Mapa de Iglesia de Dios, Avenida San Martín 668, Leandro N. Alem" src={mapEmbedUrl} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div></div></div></div></section>
+      <section class="contact section-pad" id="encontranos"><div class="wrap"><div class="contact-heading reveal"><div class="eyebrow"> NOS ENCANTARÍA CONOCERTE</div><h2>Hay un lugar<br /><em>para vos.</em></h2></div><div class="contact-grid reveal"><div class="contact-details"><div class="contact-item"><span>ENCONTRANOS</span><address>{address}</address></div><div class="contact-item"><span>SEGUINOS</span><div class="social-links">{socialLinks.map(({ label, href }) => <a href={href} target="_blank" rel="noreferrer">{label}</a>)}</div></div></div><div class="map-area"><a class="map-wrap" href={mapPlaceUrl} target="_blank" rel="noreferrer" aria-label="Abrir la ficha exacta de Iglesia de Dios en Google Maps"><iframe title="Mapa centrado en Iglesia de Dios, Avenida San Martín 668, Leandro N. Alem" src={mapEmbedUrl} loading="lazy" referrerpolicy="no-referrer-when-downgrade" tabindex="-1" aria-hidden="true"></iframe></a></div></div></div></section>
     </main>
 
     <footer class="footer"><div class="wrap"><div class="footer-main"><div class="footer-brand"><a class="brand" href="#inicio"><img src="/logo.jpg" alt="" width="40" height="40" /><span class="brand-name">Iglesia de Dios<span>Leandro N. Alem - Misiones</span></span></a></div><nav class="footer-nav" aria-label="Navegación del pie">{links.map(([label, id]) => <a href={`#${id}`}>{label}</a>)}</nav><small class="footer-copyright">© {new Date().getFullYear()} Iglesia de Dios · Leandro N. Alem, Misiones</small></div></div></footer>
@@ -218,44 +217,27 @@ body{min-width:320px;background:radial-gradient(ellipse at 10% 24%,rgba(113,76,4
 .map-wrap{border-radius:0;box-shadow:none;filter:none}
 .map-wrap iframe,.map-wrap:hover iframe{filter:none}
 .map-wrap::after{display:none}
-.activity-row:first-child{min-height:310px;grid-template-rows:auto 1fr auto}
-.activity-row:first-child .activity-main{grid-row:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.82fr);grid-template-rows:auto auto 1fr;align-items:center;column-gap:24px}
-.activity-row:first-child .activity-main h3{grid-column:1;grid-row:1;align-self:end}
-.activity-row:first-child .activity-main p{grid-column:1;grid-row:2;align-self:start}
-.activity-row:first-child .activity-main .prayer-form-embed{grid-column:2;grid-row:1/4;width:100%;height:250px;margin:0;padding:0;align-self:center}
-.prayer-form-embed iframe{display:block;width:100%;height:100%;border:1px solid rgba(246,240,229,.18);border-radius:12px;background:#f8f7f4}
-.activity-row:first-child .form-button{display:none}
-@media(max-width:760px){.activity-row:first-child{min-height:0;grid-template-rows:180px auto auto}.activity-row:first-child .activity-main{grid-column:1;grid-row:3;display:grid;grid-template-columns:1fr;grid-template-rows:auto auto auto;padding:0 16px 16px}.activity-row:first-child .activity-main h3{grid-column:1;grid-row:1}.activity-row:first-child .activity-main p{grid-column:1;grid-row:2}.activity-row:first-child .activity-main .prayer-form-embed{grid-column:1;grid-row:3;height:300px;margin-top:8px}.map-wrap{border-radius:0}}
+.map-wrap{border-radius:0}
 </style><style is="global">
 .activity-photo{width:100%;height:auto;min-height:0;aspect-ratio:1/1;align-self:center;overflow:hidden}
 .activity-photo img{display:block;width:100%;height:100%;aspect-ratio:1/1;object-fit:cover}
 .activity-row:not(:first-child){grid-template-columns:minmax(210px,1fr) minmax(0,1.2fr);min-height:0}
-.activity-row:first-child{min-height:370px;grid-template-columns:minmax(280px,.9fr) minmax(0,1.8fr);grid-template-rows:auto 1fr auto}
-.activity-row:first-child .activity-photo{grid-column:1;grid-row:1/4;width:100%;height:auto;aspect-ratio:1/1;min-height:0}
-.activity-row:first-child .activity-main{grid-column:2;grid-row:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.82fr);grid-template-rows:auto auto 1fr;align-items:center;column-gap:24px}
-.activity-row:first-child .activity-main h3{grid-column:1;grid-row:1;align-self:end}
-.activity-row:first-child .activity-main p{grid-column:1;grid-row:2;align-self:start}
-.activity-row:first-child .activity-main .prayer-form-embed{display:block;grid-column:2;grid-row:1/4;width:100%;height:250px;margin:0;padding:0;align-self:center}
-.activity-row:first-child .activity-main .prayer-form-embed iframe{width:100%;height:100%;display:block;border:1px solid rgba(246,240,229,.2);border-radius:10px;background:#f8f7f4}
-@media(max-width:760px){.activity-row:not(:first-child),.activity-row:first-child{grid-template-columns:minmax(100px,.8fr) 1.2fr;min-height:195px}.activity-photo{width:100%;height:auto;min-height:0;aspect-ratio:1/1}.activity-row:first-child{grid-template-rows:auto auto auto;min-height:0}.activity-row:first-child .activity-photo{grid-column:1/-1;grid-row:1;width:min(100%,340px);justify-self:center}.activity-row:first-child .activity-day{grid-column:1/-1;grid-row:2}.activity-row:first-child .activity-main{grid-column:1/-1;grid-row:3;display:grid;grid-template-columns:1fr;grid-template-rows:auto auto auto;padding:0 16px 16px}.activity-row:first-child .activity-main h3{grid-column:1;grid-row:1}.activity-row:first-child .activity-main p{grid-column:1;grid-row:2}.activity-row:first-child .activity-main .prayer-form-embed{grid-column:1;grid-row:3;height:300px;margin-top:8px}}
+.activity-row:not(:first-child){grid-template-columns:minmax(210px,1fr) minmax(0,1.2fr);min-height:0}@media(max-width:760px){.activity-row:not(:first-child){grid-template-columns:minmax(100px,.8fr) 1.2fr;min-height:195px}.activity-photo{width:100%;height:auto;min-height:0;aspect-ratio:1/1}}
 @media(max-width:390px){.activity-row:not(:first-child){grid-template-columns:90px 1fr}.activity-row:not(:first-child) .activity-photo{width:90px;height:90px}}
 </style><style is="global">
-.activity-row:first-child .activity-main{grid-template-columns:minmax(0,.68fr) minmax(0,1.32fr);column-gap:22px}
-.activity-row:first-child .activity-main .prayer-form-embed{height:320px;min-width:0}
 .map-area{display:flex;flex-direction:column;min-width:0}
 .map-area .map-wrap{width:100%}
-@media(max-width:1000px){.activity-row:first-child .activity-main{grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);column-gap:18px}.activity-row:first-child .activity-main .prayer-form-embed{height:300px}}
-@media(max-width:760px){.activity-row:first-child .activity-main{grid-template-columns:1fr;grid-template-rows:auto auto auto}.activity-row:first-child .activity-main .prayer-form-embed{grid-column:1;grid-row:3;height:300px}.map-area{align-items:flex-start}.map-area .map-wrap{width:100%}}
+
+@media(max-width:760px){.map-area{align-items:flex-start}.map-area .map-wrap{width:100%}}
 </style>
 <style is="global">
-/* Let the prayer form fill its full right-hand panel, edge to edge like the photo. */
-.activity-row:first-child{position:relative;min-height:380px;grid-template-rows:minmax(380px,1fr)}
-.activity-row:first-child .activity-photo{grid-row:1;align-self:stretch}
-.activity-row:first-child .activity-day{grid-column:2;grid-row:1;align-self:start;padding:20px 0 0 34px;position:relative;z-index:1}
-.activity-row:first-child .activity-main{grid-column:2;grid-row:1;position:relative;display:block;align-self:stretch;padding:72px 0 0 34px;min-width:0}
-.activity-row:first-child .activity-main h3{width:34%;margin:0;padding-right:14px}
-.activity-row:first-child .activity-main .prayer-form-embed{position:absolute;top:0;right:0;bottom:0;width:64%;height:auto;margin:0;padding:0;align-self:stretch}
-.activity-row:first-child .activity-main .prayer-form-embed iframe{border:0;border-radius:0}
-@media(max-width:1000px) and (min-width:761px){.activity-row:first-child{min-height:340px;grid-template-rows:minmax(340px,1fr)}.activity-row:first-child .activity-day{padding-left:22px}.activity-row:first-child .activity-main{padding:68px 0 0 22px}.activity-row:first-child .activity-main h3{width:32%;font-size:21px}.activity-row:first-child .activity-main .prayer-form-embed{width:62%}}
-@media(max-width:760px){.activity-row:first-child{min-height:0;grid-template-rows:auto auto auto}.activity-row:first-child .activity-photo{grid-column:1/-1;grid-row:1;width:min(100%,340px);justify-self:center}.activity-row:first-child .activity-day{grid-column:1/-1;grid-row:2;padding:17px 16px 0}.activity-row:first-child .activity-main{grid-column:1/-1;grid-row:3;display:block;position:relative;padding:0 16px 16px}.activity-row:first-child .activity-main h3{width:auto;padding:0}.activity-row:first-child .activity-main .prayer-form-embed{position:relative;inset:auto;width:100%;height:300px;margin-top:14px}.activity-row:first-child .activity-main .prayer-form-embed iframe{border:1px solid rgba(246,240,229,.2);border-radius:10px}}
+/* Keep the prayer gathering card compact, with a direct link to its form. */
+.activity-row:first-child{min-height:0;grid-template-rows:auto;grid-template-columns:112px 150px minmax(0,1fr);padding-block:13px}
+.activity-row:first-child .activity-photo{grid-column:1;grid-row:1;width:104px;height:72px;aspect-ratio:auto;align-self:center}
+.activity-row:first-child .activity-day{grid-column:2;grid-row:1;padding:0;align-self:center}
+.activity-row:first-child .activity-main{grid-column:3;grid-row:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:0;min-width:0}
+.activity-row:first-child .activity-main h3{width:auto;margin:0;padding:0}
+.activity-row:first-child .activity-row-note{color:var(--muted)}
+.activity-row:first-child .form-button{margin-top:12px;min-height:44px;padding:0 18px;font-size:11px;box-shadow:none}
+@media(max-width:760px){.activity-row:first-child{grid-template-columns:90px 1fr;grid-template-rows:auto auto;gap:12px 16px;min-height:0;padding:15px 8px}.activity-row:first-child .activity-photo{grid-column:1;grid-row:1/3;width:90px;height:90px;aspect-ratio:1}.activity-row:first-child .activity-day{grid-column:2;grid-row:1;align-self:end}.activity-row:first-child .activity-main{grid-column:2;grid-row:2;align-self:start}.activity-row:first-child .activity-main h3{font-size:19px}.activity-row:first-child .form-button{margin-top:10px}}
 </style>
