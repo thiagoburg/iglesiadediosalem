@@ -1,0 +1,17 @@
+{
+  "name": "iglesia-de-dios-alem",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.4",
+    "astro": "^7.4.13",
+    "typescript": "^5.7.2"
+  },
+  "devDependencies": {}
+}
