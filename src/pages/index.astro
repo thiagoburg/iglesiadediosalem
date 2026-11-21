@@ -73,7 +73,7 @@ const mapEmbedUrl = 'https://maps.google.com/maps?q=-27.5998875,-55.3298598&z=17
           </div>
           <aside class="intro-pastors reveal" id="pastores">
             <div class="eyebrow"><span></span> NUESTROS PASTORES</div>
-            <div class="pastor-rows">{pastors.map((pastor) => <article class="pastor-row"><img src="/pastor-avatar.png" alt="" width="120" height="120" loading="lazy" /><h3>{pastor}</h3></article>)}</div>
+            <div class="pastor-list">{pastors.map((pastor) => <p>{pastor}</p>)}</div>
           </aside>
         </div>
       </section>
@@ -202,4 +202,12 @@ body{min-width:320px;background:radial-gradient(ellipse at 10% 24%,rgba(113,76,4
 .form-button{margin-top:12px;min-height:52px;padding:0 21px;font-size:14px;box-shadow:0 10px 26px rgba(0,0,0,.16)}
 @media(max-width:900px){.pastor-row{grid-template-columns:120px 1fr;min-height:150px}.pastor-row img{width:120px;height:120px}.pastor-row h3{font-size:23px}}
 @media(max-width:760px){.intro-copy h2{font-size:clamp(44px,9.5vw,60px)}.intro-copy>p.intro-lead{font-size:21px}.intro-copy>p:not(.intro-lead){font-size:15px}.mission-grid{grid-template-columns:1fr}.mission-grid p{font-size:16px}.pastor-row{grid-template-columns:108px 1fr;min-height:132px}.pastor-row img{width:108px;height:108px}.pastor-row h3{font-size:22px}.activity-row:first-child{min-height:0;grid-template-rows:180px auto auto}.activity-row:first-child .activity-main{grid-row:3}.activity-row:first-child .form-button{margin-bottom:16px}}
+</style><style is="global">
+.hero .eyebrow{font-size:16px;letter-spacing:.12em;gap:16px}
+.hero .eyebrow>span{width:38px}
+.pastor-rows,.pastor-row,.pastor-row img{display:none!important}
+.pastor-list{border-top:1px solid var(--line)}
+.pastor-list p{margin:0;padding:22px 4px;border-bottom:1px solid var(--line);font:400 clamp(20px,2vw,26px)/1.35 var(--serif);color:var(--cream)}
+.pastor-list p:last-child{border-bottom:0}
+@media(max-width:760px){.hero .eyebrow{font-size:12px;letter-spacing:.09em;gap:10px}.hero .eyebrow>span{width:24px}.pastor-list p{padding:18px 2px;font-size:21px}}
 </style>
