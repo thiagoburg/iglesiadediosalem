@@ -245,14 +245,14 @@ body{min-width:320px;background:radial-gradient(ellipse at 10% 24%,rgba(113,76,4
 <style is="global">
 /* Compact activity rows: flush square photo, schedule, title, optional form button. */
 .activity-list{display:grid;grid-template-columns:1fr;gap:12px;margin-top:34px;border:0}
-.activity-row,.activity-row:first-child{grid-column:auto;display:grid;grid-template-columns:160px 150px minmax(0,1fr) auto;grid-template-rows:160px;align-items:center;column-gap:22px;min-height:160px;padding:0;border:1px solid var(--line)}
-.activity-row:not(:first-child){grid-template-columns:160px 150px minmax(0,1fr) auto}
+.activity-row,.activity-row:first-child{grid-column:auto;display:grid;grid-template-columns:160px minmax(0,1fr) auto;grid-template-rows:160px;align-items:center;column-gap:28px;min-height:160px;padding:0;border:1px solid var(--line)}
+.activity-row:not(:first-child){grid-template-columns:160px minmax(0,1fr) auto}
 .activity-row .activity-photo,.activity-row:first-child .activity-photo{grid-column:1;grid-row:1;order:0;width:160px;height:160px;min-height:0;aspect-ratio:1/1;align-self:stretch;justify-self:start;margin:0}
-.activity-row .activity-day,.activity-row:first-child .activity-day{grid-column:2;grid-row:1;order:1;align-self:start;padding:0 0 0 4px;color:#d7aa83}
+.activity-row .activity-day,.activity-row:first-child .activity-day{grid-column:2;grid-row:1;order:1;align-self:center;justify-self:start;padding:0;color:#d7aa83}
 .activity-row .activity-main,.activity-row:first-child .activity-main{display:contents}
-.activity-row .activity-main h3,.activity-row:first-child .activity-main h3{grid-column:3;grid-row:1;align-self:start;font-size:21px;line-height:1.25;margin:0;min-width:0}
-.activity-row .form-button,.activity-row:first-child .form-button{grid-column:4;grid-row:1;align-self:center;justify-self:end;margin:0 18px 0 0;min-height:48px;padding:0 20px;font-size:13px;gap:12px;box-shadow:none;white-space:nowrap}
-@media(max-width:900px){.activity-row,.activity-row:first-child{grid-template-columns:130px minmax(120px,.7fr) minmax(0,1.3fr) auto;grid-template-rows:130px;column-gap:14px;min-height:130px}.activity-row:not(:first-child){grid-template-columns:130px minmax(120px,.7fr) minmax(0,1.3fr) auto}.activity-row .activity-photo,.activity-row:first-child .activity-photo{width:130px;height:130px}.activity-row .activity-main h3,.activity-row:first-child .activity-main h3{font-size:18px}.activity-row .form-button,.activity-row:first-child .form-button{margin-right:12px;padding-inline:12px;font-size:10px}}
+.activity-row .activity-main h3,.activity-row:first-child .activity-main h3{grid-column:2;grid-row:1;align-self:center;justify-self:start;font-size:21px;line-height:1.25;margin:31px 0 0;min-width:0}
+.activity-row .form-button,.activity-row:first-child .form-button{grid-column:3;grid-row:1;align-self:center;justify-self:end;margin:0 18px 0 0;min-height:48px;padding:0 20px;font-size:13px;gap:12px;box-shadow:none;white-space:nowrap}
+@media(max-width:900px){.activity-row,.activity-row:first-child{grid-template-columns:130px minmax(0,1fr) auto;grid-template-rows:130px;column-gap:20px;min-height:130px}.activity-row:not(:first-child){grid-template-columns:130px minmax(0,1fr) auto}.activity-row .activity-photo,.activity-row:first-child .activity-photo{width:130px;height:130px}.activity-row .activity-main h3,.activity-row:first-child .activity-main h3{font-size:18px;margin-top:27px}.activity-row .form-button,.activity-row:first-child .form-button{margin-right:12px;padding-inline:12px;font-size:10px}}
 @media(max-width:760px){.nav-links{border-bottom:0}.nav-links>a:last-child{border-bottom:0}}
 @media(max-width:640px){
  .activity-list{gap:10px}
