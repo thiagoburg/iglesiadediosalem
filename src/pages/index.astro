@@ -257,21 +257,23 @@ body{min-width:320px;background:radial-gradient(ellipse at 10% 24%,rgba(113,76,4
 @media(max-width:760px){.nav-links{border-bottom:0}.nav-links>a:last-child{border-bottom:0}}
 @media(max-width:640px){
  .activity-list{gap:10px}
- .activity-row,.activity-row:first-child,.activity-row:not(:first-child){grid-template-columns:116px minmax(0,1fr)!important;grid-template-rows:116px!important;column-gap:22px!important;min-height:116px!important;height:116px;padding:0!important;align-items:stretch;overflow:hidden}
+ .activity-row,.activity-row:first-child,.activity-row:not(:first-child){grid-template-columns:116px minmax(0,1fr)!important;grid-template-rows:minmax(116px,auto)!important;column-gap:22px!important;min-height:116px!important;height:auto;padding:0!important;align-items:stretch;overflow:hidden}
  .activity-row .activity-photo,.activity-row:first-child .activity-photo,.activity-row:not(:first-child) .activity-photo{grid-column:1;grid-row:1;width:116px;height:116px;min-height:116px;aspect-ratio:1/1;align-self:stretch;justify-self:start;margin:0;overflow:hidden}
  .activity-row .activity-photo img{display:block;width:100%;height:100%;object-fit:cover}
  .activity-row .activity-day,.activity-row:first-child .activity-day{position:static;grid-column:auto;grid-row:auto;align-self:auto;justify-self:auto;padding:0;font-size:10px;line-height:1.25}
  .activity-row .activity-day span{font-size:16px;line-height:1.25;margin-top:2px}
- .activity-row .activity-main,.activity-row:first-child .activity-main{position:static;grid-column:2;grid-row:1;display:flex;flex-direction:column;align-self:stretch;justify-content:space-between;align-items:flex-start;gap:0;padding:10px 8px 8px 0;min-width:0;overflow:hidden}
+ .activity-row .activity-day,.activity-row:first-child .activity-day{align-self:flex-start;display:flex;align-items:baseline;gap:8px;padding:0;font-size:10px;line-height:1.25}
+ .activity-row .activity-day span{display:inline;font-size:16px;line-height:1.25;margin:0}
+ .activity-row .activity-main,.activity-row:first-child .activity-main{position:static;grid-column:2;grid-row:1;display:flex;flex-direction:column;align-self:stretch;justify-content:center;align-items:flex-start;gap:5px;padding:10px 8px 10px 0;min-width:0;overflow:visible}
  .activity-row .activity-main h3,.activity-row:first-child .activity-main h3{position:static;align-self:flex-start;padding:0;margin:0;font-size:17px;line-height:1.2;max-width:100%}
- .activity-row .form-button,.activity-row:first-child .form-button{position:static;grid-column:auto;grid-row:auto;align-self:flex-start;justify-self:start;margin:auto 0 0;padding:0 12px;min-height:34px;font-size:10px;line-height:1.1;gap:8px;white-space:nowrap;max-width:100%}
+ .activity-row .form-button,.activity-row:first-child .form-button{position:static;grid-column:auto;grid-row:auto;align-self:flex-start;justify-self:start;margin:4px 0 0;padding:0 12px;min-height:34px;font-size:10px;line-height:1.1;gap:8px;white-space:nowrap;max-width:100%}
 }
 @media(max-width:390px){
- .activity-row,.activity-row:first-child,.activity-row:not(:first-child){grid-template-columns:100px minmax(0,1fr)!important;grid-template-rows:108px!important;height:108px;min-height:108px!important;column-gap:18px!important}
+ .activity-row,.activity-row:first-child,.activity-row:not(:first-child){grid-template-columns:100px minmax(0,1fr)!important;grid-template-rows:minmax(108px,auto)!important;height:auto;min-height:108px!important;column-gap:18px!important}
  .activity-row .activity-photo,.activity-row:first-child .activity-photo,.activity-row:not(:first-child) .activity-photo{width:108px;height:108px;min-height:108px}
- .activity-row .activity-day,.activity-row:first-child .activity-day{font-size:9px;padding-top:10px}
+ .activity-row .activity-day,.activity-row:first-child .activity-day{font-size:9px;padding:0}
  .activity-row .activity-day span{font-size:15px}
- .activity-row .activity-main,.activity-row:first-child .activity-main{padding-top:8px}
+ .activity-row .activity-main,.activity-row:first-child .activity-main{padding:10px 8px 10px 0}
  .activity-row .activity-main h3,.activity-row:first-child .activity-main h3{font-size:15px}
  .activity-row .form-button,.activity-row:first-child .form-button{font-size:9px;min-height:31px;padding-inline:9px;margin-bottom:7px}
 }
