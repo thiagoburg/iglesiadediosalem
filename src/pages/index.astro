@@ -152,6 +152,28 @@ const mapEmbedUrl = 'https://maps.google.com/maps?cid=13786688927890495283&outpu
       } else revealItems.forEach(item => item.classList.add('is-visible'));
 
       const disclosures = [...document.querySelectorAll('.activity-disclosure')];
+      const panelTransitions = new WeakMap();
+      const animatePanelClose = (panel) => {
+        const previous = panelTransitions.get(panel);
+        if (previous) previous.cancel();
+        panel.hidden = false;
+        panelTransitions.set(panel, panel.animate([
+          { opacity: 1, clipPath: 'inset(0 0 0 0)' },
+          { opacity: 0, clipPath: 'inset(0 0 100% 0)' }
+        ], { duration: 520, easing: 'cubic-bezier(.2,.72,.24,1)' }));
+        const animation = panelTransitions.get(panel);
+        animation.onfinish = () => { panel.hidden = true; panelTransitions.delete(panel); };
+      };
+      const animatePanelOpen = (panel) => {
+        const previous = panelTransitions.get(panel);
+        if (previous) previous.cancel();
+        panel.hidden = false;
+        panelTransitions.set(panel, panel.animate([
+          { opacity: 0, clipPath: 'inset(0 0 100% 0)' },
+          { opacity: 1, clipPath: 'inset(0 0 0 0)' }
+        ], { duration: 680, easing: 'cubic-bezier(.2,.72,.24,1)' }));
+        panelTransitions.get(panel).onfinish = () => panelTransitions.delete(panel);
+      };
       const closeDisclosure = (disclosure) => {
         const trigger = disclosure.querySelector('.activity-trigger');
         const panel = disclosure.querySelector('.activity-panel');
@@ -160,7 +182,7 @@ const mapEmbedUrl = 'https://maps.google.com/maps?cid=13786688927890495283&outpu
         trigger?.setAttribute('aria-expanded', 'false');
         if (trigger) trigger.setAttribute('aria-label', trigger.getAttribute('aria-controls') === 'prayer-form-panel' ? 'Abrir formulario de pedidos de oración' : 'Abrir última transmisión de YouTube');
         if (panel) {
-          panel.hidden = true;
+          animatePanelClose(panel);
           const videoFrame = panel.querySelector('.latest-live-video');
           if (videoFrame) {
             videoFrame.src = 'about:blank';
@@ -183,7 +205,7 @@ const mapEmbedUrl = 'https://maps.google.com/maps?cid=13786688927890495283&outpu
             disclosure.classList.add('is-open');
             trigger.setAttribute('aria-expanded', 'true');
             trigger.setAttribute('aria-label', trigger.getAttribute('aria-controls') === 'prayer-form-panel' ? 'Cerrar formulario de pedidos de oración' : 'Cerrar última transmisión de YouTube');
-            panel.hidden = false;
+            animatePanelOpen(panel);
             const videoFrame = panel.querySelector('.latest-live-video');
             const status = panel.querySelector('.video-embed-state');
             const fallback = panel.querySelector('.video-fallback');
