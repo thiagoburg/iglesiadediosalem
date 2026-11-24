@@ -157,19 +157,14 @@ const mapEmbedUrl = 'https://maps.google.com/maps?cid=13786688927890495283&outpu
         const previous = panelTransitions.get(panel);
         if (previous) previous.cancel();
         panel.hidden = false;
-        const fullHeight = panel.scrollHeight;
-        const fromHeight = opening ? 0 : fullHeight;
-        const toHeight = opening ? fullHeight : 0;
-        panel.style.overflow = 'hidden';
-        panel.style.height = `${fromHeight}px`;
         panelTransitions.set(panel, panel.animate([
-          { height: `${fromHeight}px`, opacity: opening ? 0 : 1 },
-          { height: `${toHeight}px`, opacity: opening ? 1 : 0 }
-        ], { duration: 560, easing: 'cubic-bezier(.22,.61,.36,1)' }));
+          { opacity: opening ? 0 : 1, transform: `translateY(${opening ? '-8px' : '0'}) scaleY(${opening ? '.985' : '1'})` },
+          { opacity: opening ? 1 : 0, transform: `translateY(${opening ? '0' : '-8px'}) scaleY(${opening ? '1' : '.985'})` }
+        ], { duration: 240, easing: 'cubic-bezier(.2,.7,.25,1)' }));
         const animation = panelTransitions.get(panel);
         animation.onfinish = () => {
-          panel.style.removeProperty('height');
-          panel.style.removeProperty('overflow');
+          panel.style.removeProperty('opacity');
+          panel.style.removeProperty('transform');
           if (!opening) panel.hidden = true;
           panelTransitions.delete(panel);
         };
@@ -410,6 +405,7 @@ body{min-width:320px;background:radial-gradient(ellipse at 10% 24%,rgba(113,76,4
 .activity-chevron{position:absolute;right:26px;top:50%;z-index:2;width:12px;height:12px;border-right:2px solid var(--sand);border-bottom:2px solid var(--sand);border-radius:1px;transform:translateY(-75%) rotate(45deg)}
 .activity-disclosure.is-open .activity-chevron{transform:translateY(-20%) rotate(225deg)}
 .activity-panel{width:100%;min-width:0;padding:14px;border:1px solid var(--line);border-top:0;background:#211a15;box-shadow:0 20px 48px rgba(0,0,0,.25)}
+.activity-panel:not([hidden]){transform-origin:top center;will-change:opacity,transform}
 .activity-panel[hidden]{display:none}
 .activity-panel [hidden]{display:none!important}
 .activity-panel iframe{display:block;width:100%;height:min(72svh,700px);min-height:460px;border:0;background:#fff}
