@@ -17,7 +17,7 @@ export async function onRequest() {
     if (!videoId || videoId.length !== 11) throw new Error('No public live stream found');
 
     return Response.json({ videoId }, {
-      headers: { 'Cache-Control': 'public, max-age=300, s-maxage=300, stale-while-revalidate=3600' },
+      headers: { 'Cache-Control': 'public, max-age=300, s-maxage=300, must-revalidate' },
     });
   } catch {
     return Response.json({ error: 'Could not load the latest public live stream' }, {
