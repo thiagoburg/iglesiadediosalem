@@ -153,6 +153,24 @@ const mapEmbedUrl = 'https://maps.google.com/maps?cid=13786688927890495283&outpu
 
       const disclosures = [...document.querySelectorAll('.activity-disclosure')];
       const panelTransitions = new WeakMap();
+      const animateFlowShift = (changedDisclosure) => {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const cards = [...document.querySelectorAll('.activity-disclosure .activity-row')]
+          .filter(card => !changedDisclosure.contains(card));
+        const before = new Map(cards.map(card => [card, card.getBoundingClientRect()]));
+        requestAnimationFrame(() => {
+          cards.forEach(card => {
+            const previous = before.get(card);
+            const current = card.getBoundingClientRect();
+            const deltaY = previous.top - current.top;
+            if (Math.abs(deltaY) < 1) return;
+            card.animate([
+              { transform: `translateY(${deltaY}px)` },
+              { transform: 'translateY(0)' }
+            ], { duration: 300, easing: 'cubic-bezier(.2,.72,.24,1)' });
+          });
+        });
+      };
       const animatePanelClose = (panel) => {
         const previous = panelTransitions.get(panel);
         if (previous) previous.cancel();
@@ -178,6 +196,7 @@ const mapEmbedUrl = 'https://maps.google.com/maps?cid=13786688927890495283&outpu
         const trigger = disclosure.querySelector('.activity-trigger');
         const panel = disclosure.querySelector('.activity-panel');
         if (!disclosure.classList.contains('is-open')) return;
+        animateFlowShift(disclosure);
         disclosure.classList.remove('is-open');
         trigger?.setAttribute('aria-expanded', 'false');
         if (trigger) trigger.setAttribute('aria-label', trigger.getAttribute('aria-controls') === 'prayer-form-panel' ? 'Abrir formulario de pedidos de oración' : 'Abrir última transmisión de YouTube');
@@ -202,6 +221,7 @@ const mapEmbedUrl = 'https://maps.google.com/maps?cid=13786688927890495283&outpu
           const opening = trigger.getAttribute('aria-expanded') !== 'true';
           disclosures.forEach(closeDisclosure);
           if (opening && panel) {
+            animateFlowShift(disclosure);
             disclosure.classList.add('is-open');
             trigger.setAttribute('aria-expanded', 'true');
             trigger.setAttribute('aria-label', trigger.getAttribute('aria-controls') === 'prayer-form-panel' ? 'Cerrar formulario de pedidos de oración' : 'Cerrar última transmisión de YouTube');
