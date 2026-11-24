@@ -81,7 +81,34 @@ const mapEmbedUrl = 'https://maps.google.com/maps?cid=13786688927890495283&outpu
         </div>
       </section>
 
-      <section class="activities section-pad" id="actividades"><div class="wrap"><div class="section-heading reveal"><div><div class="eyebrow"> SIEMPRE HAY UN MOMENTO</div><h2>Nos encontramos<br /><em>durante la semana.</em></h2></div></div><div class="activity-list">{activities.map((activity, index) => { const hasPanel = Boolean(activity.formUrl) || activity.title === 'Celebración Familiar'; const panelId = activity.formUrl ? 'prayer-form-panel' : 'latest-video-panel'; return <div class="activity-disclosure"><article class="activity-row reveal" data-disclosure-card={hasPanel ? panelId : undefined}><div class="activity-photo"><img src={activity.image} alt={activity.alt} loading="lazy" /></div><div class="activity-main"><div class="activity-day">{activity.day}<span>{activity.time} HS</span></div><h3>{activity.title}</h3>{activity.note && <p>{activity.note}</p>}{activity.formUrl && <span class="button button-light form-button" aria-hidden="true">Dejanos tu pedido de oración <span>↗</span></span>}{hasPanel && <span class="activity-chevron" aria-hidden="true">⌄</span>}</div>{hasPanel && <button class="activity-trigger" type="button" aria-label={`Abrir ${activity.formUrl ? 'formulario de pedidos de oración' : 'último video de YouTube'}`} aria-expanded="false" aria-controls={panelId}></button>}</article>{hasPanel && <div class="activity-panel" id={panelId} hidden><div class="activity-panel-heading"><h4>{activity.formUrl ? 'Pedido de oración' : 'Último video'}</h4><button class="activity-panel-close" type="button" aria-label="Cerrar">×</button></div>{activity.formUrl ? <iframe title="Formulario de pedidos de oración" src="https://docs.google.com/forms/d/e/1FAIpQLScfHPmryzyAW7rJQKzotsBgTAPkr8Rp5iVd9i3uKJBOT8zcZg/viewform?embedded=true" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe> : <iframe title="Video más reciente del canal de Iglesia de Dios Alem" src="https://www.youtube-nocookie.com/embed/videoseries?list=UULV74W5rkySXILfxvR9s-I2TQ&amp;index=0" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>}</div>}</div>})}</div></div></section>
+      <section class="activities section-pad" id="actividades">
+        <div class="wrap">
+          <div class="section-heading reveal"><div><div class="eyebrow"> SIEMPRE HAY UN MOMENTO</div><h2>Nos encontramos<br /><em>durante la semana.</em></h2></div></div>
+          <div class="activity-list">
+            {activities.map((activity) => {
+              const hasPanel = Boolean(activity.formUrl) || activity.title === 'Celebración Familiar';
+              const panelId = activity.formUrl ? 'prayer-form-panel' : 'latest-video-panel';
+              return <div class="activity-disclosure">
+                <article class="activity-row reveal" data-disclosure-card={hasPanel ? panelId : undefined}>
+                  <div class="activity-photo"><img src={activity.image} alt={activity.alt} loading="lazy" /></div>
+                  <div class="activity-main">
+                    <div class="activity-day">{activity.day}<span>{activity.time} HS</span></div>
+                    <h3>{activity.title}</h3>
+                    {activity.note && <p>{activity.note}</p>}
+                    {hasPanel && <span class="activity-chevron" aria-hidden="true"></span>}
+                  </div>
+                  {hasPanel && <button class="activity-trigger" type="button" aria-label={`Abrir ${activity.formUrl ? 'formulario de pedidos de oración' : 'último video de YouTube'}`} aria-expanded="false" aria-controls={panelId}></button>}
+                </article>
+                {hasPanel && <div class="activity-panel" id={panelId} hidden>
+                  {activity.formUrl
+                    ? <iframe title="Formulario de pedidos de oración" src="https://docs.google.com/forms/d/e/1FAIpQLScfHPmryzyAW7rJQKzotsBgTAPkr8Rp5iVd9i3uKJBOT8zcZg/viewform?embedded=true" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    : <><div class="video-embed-state" role="status">Cargando la transmisión más reciente…</div><iframe class="latest-live-video" title="Transmisión más reciente del canal de Iglesia de Dios Alem" src="about:blank" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen hidden></iframe><a class="video-fallback" href="https://www.youtube.com/@idd-alem/streams" target="_blank" rel="noreferrer" hidden>Ver transmisiones en YouTube ↗</a></>}
+                </div>}
+              </div>;
+            })}
+          </div>
+        </div>
+      </section>
 
       <section class="contact section-pad" id="encontranos"><div class="wrap"><div class="contact-heading reveal"><div class="eyebrow"> NOS ENCANTARÍA CONOCERTE</div><h2>Hay un lugar<br /><em>para vos.</em></h2></div><div class="contact-grid reveal"><div class="contact-details"><div class="contact-item"><span>ENCONTRANOS</span><address>{address}</address></div><div class="contact-item"><span>SEGUINOS</span><div class="social-links">{socialLinks.map(({ label, href }) => <a href={href} target="_blank" rel="noreferrer">{label}</a>)}</div></div></div><div class="map-area"><a class="map-wrap" href={mapPlaceUrl} target="_blank" rel="noreferrer" aria-label="Abrir la ficha exacta de Iglesia de Dios en Google Maps"><iframe title="Mapa centrado en Iglesia de Dios, Avenida San Martín 668, Leandro N. Alem" src={mapEmbedUrl} loading="lazy" referrerpolicy="no-referrer-when-downgrade" tabindex="-1" aria-hidden="true"></iframe></a></div></div></div></section>
     </main>
@@ -102,11 +129,20 @@ const mapEmbedUrl = 'https://maps.google.com/maps?cid=13786688927890495283&outpu
         toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
         nav?.classList.toggle('nav-open', open);
       });
-      menuLinks.forEach(link => link.addEventListener('click', () => {
+      const closeMenu = () => {
         toggle?.setAttribute('aria-expanded', 'false');
         toggle?.setAttribute('aria-label', 'Abrir menú');
         nav?.classList.remove('nav-open');
+      };
+      menuLinks.forEach(link => link.addEventListener('click', () => {
+        closeMenu();
       }));
+      document.addEventListener('click', event => {
+        if (toggle?.getAttribute('aria-expanded') === 'true' && !nav?.contains(event.target) && !toggle.contains(event.target)) closeMenu();
+      });
+      window.addEventListener('scroll', () => {
+        if (window.matchMedia('(max-width: 760px)').matches && toggle?.getAttribute('aria-expanded') === 'true') closeMenu();
+      }, { passive: true });
       const revealItems = document.querySelectorAll('.reveal');
       if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         const observer = new IntersectionObserver(entries => entries.forEach(entry => {
@@ -121,24 +157,41 @@ const mapEmbedUrl = 'https://maps.google.com/maps?cid=13786688927890495283&outpu
         const panel = disclosure.querySelector('.activity-panel');
         disclosure.classList.remove('is-open');
         trigger?.setAttribute('aria-expanded', 'false');
+        if (trigger) trigger.setAttribute('aria-label', trigger.getAttribute('aria-controls') === 'prayer-form-panel' ? 'Abrir formulario de pedidos de oración' : 'Abrir última transmisión de YouTube');
         if (panel) panel.hidden = true;
       };
       disclosures.forEach(disclosure => {
         const trigger = disclosure.querySelector('.activity-trigger');
         const panel = disclosure.querySelector('.activity-panel');
-        const close = disclosure.querySelector('.activity-panel-close');
         trigger?.addEventListener('click', () => {
           const opening = trigger.getAttribute('aria-expanded') !== 'true';
           disclosures.forEach(closeDisclosure);
           if (opening && panel) {
             disclosure.classList.add('is-open');
             trigger.setAttribute('aria-expanded', 'true');
+            trigger.setAttribute('aria-label', trigger.getAttribute('aria-controls') === 'prayer-form-panel' ? 'Cerrar formulario de pedidos de oración' : 'Cerrar última transmisión de YouTube');
             panel.hidden = false;
+            const videoFrame = panel.querySelector('.latest-live-video');
+            const status = panel.querySelector('.video-embed-state');
+            const fallback = panel.querySelector('.video-fallback');
+            if (videoFrame && !videoFrame.dataset.loaded && !panel.dataset.loading) {
+              panel.dataset.loading = 'true';
+              fetch('/api/latest-live')
+                .then(response => { if (!response.ok) throw new Error('No se pudo consultar YouTube'); return response.json(); })
+                .then(({ videoId }) => {
+                  if (!/^[\w-]{11}$/.test(videoId || '')) throw new Error('No se encontró una transmisión pública');
+                  videoFrame.src = `https://www.youtube-nocookie.com/embed/${videoId}?rel=0`;
+                  videoFrame.hidden = false;
+                  videoFrame.dataset.loaded = 'true';
+                  if (status) status.hidden = true;
+                })
+                .catch(() => {
+                  if (status) status.textContent = 'No pudimos cargar la última transmisión.';
+                  if (fallback) fallback.hidden = false;
+                })
+                .finally(() => { delete panel.dataset.loading; });
+            }
           }
-        });
-        close?.addEventListener('click', () => {
-          closeDisclosure(disclosure);
-          trigger?.focus();
         });
       });
       document.addEventListener('click', event => {
@@ -313,22 +366,20 @@ body{min-width:320px;background:radial-gradient(ellipse at 10% 24%,rgba(113,76,4
 }
 </style>
 <style is="global">
-/* Keep disclosure panels above neighboring cards without resizing the cards. */
-.activity-disclosure{position:relative;min-width:0;z-index:0}
-.activity-disclosure.is-open{z-index:12}
+/* Accordion panels are full-width siblings, so only following rows move. */
+.activity-disclosure{display:grid;grid-template-columns:minmax(0,1fr);min-width:0}
 .activity-row[data-disclosure-card]{cursor:pointer}
 .activity-trigger{position:absolute;inset:0;z-index:3;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:pointer}
 .activity-trigger:focus-visible{outline:2px solid var(--sand);outline-offset:3px}
-.activity-chevron{position:absolute;right:18px;top:12px;z-index:2;color:var(--sand);font:22px/1 var(--sans);transition:transform .2s}
-.activity-disclosure.is-open .activity-chevron{transform:rotate(180deg)}
-.activity-row .form-button{pointer-events:none}
-.activity-panel{position:absolute;top:calc(100% + 12px);left:0;width:min(820px,100%);padding:14px;background:#211a15;border:1px solid var(--line);box-shadow:0 24px 64px rgba(0,0,0,.58);z-index:5}
+.activity-chevron{position:absolute;right:26px;top:50%;z-index:2;width:12px;height:12px;border-right:2px solid var(--sand);border-bottom:2px solid var(--sand);border-radius:1px;transform:translateY(-75%) rotate(45deg);transition:transform .22s ease}
+.activity-disclosure.is-open .activity-chevron{transform:translateY(-20%) rotate(225deg)}
+.activity-panel{width:100%;min-width:0;padding:14px;border:1px solid var(--line);border-top:0;background:#211a15;box-shadow:0 20px 48px rgba(0,0,0,.25)}
 .activity-panel[hidden]{display:none}
-.activity-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:10px}
-.activity-panel-heading h4{margin:0;font:500 18px/1.3 var(--serif);color:var(--cream)}
-.activity-panel-close{width:34px;height:34px;flex:none;border:1px solid var(--line);background:transparent;color:var(--cream);font-size:23px;line-height:1;cursor:pointer}
-.activity-panel iframe{display:block;width:100%;height:min(68svh,620px);min-height:420px;border:0;background:#fff}
-.activity-panel iframe[title^="Video"]{height:auto;min-height:0;aspect-ratio:16/9;background:#120f0c}
-@media(max-width:760px){.activity-panel{top:calc(100% + 10px);left:50%;width:calc(100vw - 34px);max-width:620px;transform:translateX(-50%);padding:10px}.activity-panel iframe{height:68svh;min-height:380px;max-height:620px}.activity-panel iframe[title^="Video"]{height:auto;min-height:0;aspect-ratio:16/9}.activity-chevron{right:10px;top:9px;font-size:20px}}
-@media(max-width:390px){.activity-panel{width:calc(100vw - 24px)}.activity-panel iframe{min-height:340px}}
+.activity-panel [hidden]{display:none!important}
+.activity-panel iframe{display:block;width:100%;height:min(72svh,700px);min-height:460px;border:0;background:#fff}
+.activity-panel iframe[title^="Transmisión"]{height:auto;min-height:0;aspect-ratio:16/9;background:#120f0c}
+.video-embed-state{padding:34px 18px;text-align:center;color:var(--muted);font-size:13px}
+.video-fallback{display:block;width:max-content;max-width:100%;margin:12px auto 4px;color:var(--sand);text-decoration:underline;text-underline-offset:4px}
+@media(max-width:760px){.activity-chevron{right:16px;width:10px;height:10px}.activity-panel{padding:10px}.activity-panel iframe{height:70svh;min-height:380px;max-height:700px}.activity-panel iframe[title^="Transmisión"]{height:auto;min-height:0;aspect-ratio:16/9}}
+@media(max-width:390px){.activity-panel{padding:8px}.activity-panel iframe{min-height:340px}}
 </style>
