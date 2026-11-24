@@ -153,25 +153,6 @@ const mapEmbedUrl = 'https://maps.google.com/maps?cid=13786688927890495283&outpu
 
       const disclosures = [...document.querySelectorAll('.activity-disclosure')];
       const panelTransitions = new WeakMap();
-      const animateFlowShift = (changedDisclosure, fromRects, duration = 680) => {
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        requestAnimationFrame(() => {
-          fromRects.forEach((previous, card) => {
-            const current = card.getBoundingClientRect();
-            const deltaY = previous.top - current.top;
-            if (Math.abs(deltaY) < 1) return;
-            card.animate([
-              { transform: `translateY(${deltaY}px)` },
-              { transform: 'translateY(0)' }
-            ], { duration, easing: 'cubic-bezier(.2,.72,.24,1)' });
-          });
-        });
-      };
-      const captureFlowRects = (changedDisclosure) => new Map(
-        [...document.querySelectorAll('.activity-disclosure .activity-row')]
-          .filter(card => !changedDisclosure.contains(card))
-          .map(card => [card, card.getBoundingClientRect()])
-      );
       const animatePanel = (panel, opening) => {
         const previous = panelTransitions.get(panel);
         if (previous) previous.cancel();
@@ -182,9 +163,9 @@ const mapEmbedUrl = 'https://maps.google.com/maps?cid=13786688927890495283&outpu
         panel.style.overflow = 'hidden';
         panel.style.height = `${fromHeight}px`;
         panelTransitions.set(panel, panel.animate([
-          { height: `${fromHeight}px`, opacity: opening ? 0 : 1, clipPath: opening ? 'inset(0 0 100% 0)' : 'inset(0 0 0 0)' },
-          { height: `${toHeight}px`, opacity: opening ? 1 : 0, clipPath: opening ? 'inset(0 0 0 0)' : 'inset(0 0 100% 0)' }
-        ], { duration: 680, easing: 'cubic-bezier(.2,.72,.24,1)' }));
+          { height: `${fromHeight}px`, opacity: opening ? 0 : 1 },
+          { height: `${toHeight}px`, opacity: opening ? 1 : 0 }
+        ], { duration: 560, easing: 'cubic-bezier(.22,.61,.36,1)' }));
         const animation = panelTransitions.get(panel);
         animation.onfinish = () => {
           panel.style.removeProperty('height');
@@ -197,13 +178,11 @@ const mapEmbedUrl = 'https://maps.google.com/maps?cid=13786688927890495283&outpu
         const trigger = disclosure.querySelector('.activity-trigger');
         const panel = disclosure.querySelector('.activity-panel');
         if (!disclosure.classList.contains('is-open')) return;
-        const fromRects = captureFlowRects(disclosure);
         disclosure.classList.remove('is-open');
         trigger?.setAttribute('aria-expanded', 'false');
         if (trigger) trigger.setAttribute('aria-label', trigger.getAttribute('aria-controls') === 'prayer-form-panel' ? 'Abrir formulario de pedidos de oración' : 'Abrir última transmisión de YouTube');
         if (panel) {
           animatePanel(panel, false);
-          animateFlowShift(disclosure, fromRects);
           const videoFrame = panel.querySelector('.latest-live-video');
           if (videoFrame) {
             videoFrame.src = 'about:blank';
@@ -223,12 +202,10 @@ const mapEmbedUrl = 'https://maps.google.com/maps?cid=13786688927890495283&outpu
           const opening = trigger.getAttribute('aria-expanded') !== 'true';
           disclosures.forEach(closeDisclosure);
           if (opening && panel) {
-            const fromRects = captureFlowRects(disclosure);
             disclosure.classList.add('is-open');
             trigger.setAttribute('aria-expanded', 'true');
             trigger.setAttribute('aria-label', trigger.getAttribute('aria-controls') === 'prayer-form-panel' ? 'Cerrar formulario de pedidos de oración' : 'Cerrar última transmisión de YouTube');
             animatePanel(panel, true);
-            animateFlowShift(disclosure, fromRects);
             const videoFrame = panel.querySelector('.latest-live-video');
             const status = panel.querySelector('.video-embed-state');
             const fallback = panel.querySelector('.video-fallback');
