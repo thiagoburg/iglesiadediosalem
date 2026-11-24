@@ -120,19 +120,19 @@ const mapEmbedUrl = 'https://maps.google.com/maps?cid=13786688927890495283&outpu
       const toggle = document.querySelector('.menu-toggle');
       const nav = document.querySelector('.nav-links');
       const menuLinks = document.querySelectorAll('.nav-links a');
+      const setMenuOpen = (open) => {
+        toggle?.setAttribute('aria-expanded', String(open));
+        toggle?.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+        nav?.classList.toggle('nav-open', open);
+      };
       const setScrolled = () => header?.classList.toggle('header-scrolled', window.scrollY > 20);
       window.addEventListener('scroll', setScrolled, { passive: true });
       setScrolled();
       toggle?.addEventListener('click', () => {
-        const open = toggle.getAttribute('aria-expanded') !== 'true';
-        toggle.setAttribute('aria-expanded', String(open));
-        toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
-        nav?.classList.toggle('nav-open', open);
+        setMenuOpen(toggle.getAttribute('aria-expanded') !== 'true');
       });
       const closeMenu = () => {
-        toggle?.setAttribute('aria-expanded', 'false');
-        toggle?.setAttribute('aria-label', 'Abrir menú');
-        nav?.classList.remove('nav-open');
+        setMenuOpen(false);
       };
       menuLinks.forEach(link => link.addEventListener('click', () => {
         closeMenu();
@@ -155,10 +155,31 @@ const mapEmbedUrl = 'https://maps.google.com/maps?cid=13786688927890495283&outpu
       const closeDisclosure = (disclosure) => {
         const trigger = disclosure.querySelector('.activity-trigger');
         const panel = disclosure.querySelector('.activity-panel');
+        if (!disclosure.classList.contains('is-open')) return;
         disclosure.classList.remove('is-open');
         trigger?.setAttribute('aria-expanded', 'false');
         if (trigger) trigger.setAttribute('aria-label', trigger.getAttribute('aria-controls') === 'prayer-form-panel' ? 'Abrir formulario de pedidos de oración' : 'Abrir última transmisión de YouTube');
-        if (panel) panel.hidden = true;
+        if (panel) {
+          const finishClose = () => {
+            if (disclosure.classList.contains('is-open')) return;
+            panel.hidden = true;
+            const videoFrame = panel.querySelector('.latest-live-video');
+            if (videoFrame) {
+              videoFrame.src = 'about:blank';
+              videoFrame.hidden = true;
+              delete videoFrame.dataset.loaded;
+              const status = panel.querySelector('.video-embed-state');
+              const fallback = panel.querySelector('.video-fallback');
+              if (status) { status.hidden = false; status.textContent = 'Cargando la transmisión más reciente…'; }
+              if (fallback) fallback.hidden = true;
+            }
+          };
+          if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) finishClose();
+          else {
+            clearTimeout(panel._hideTimer);
+            panel._hideTimer = window.setTimeout(finishClose, 480);
+          }
+        }
       };
       disclosures.forEach(disclosure => {
         const trigger = disclosure.querySelector('.activity-trigger');
@@ -180,6 +201,7 @@ const mapEmbedUrl = 'https://maps.google.com/maps?cid=13786688927890495283&outpu
                 .then(response => { if (!response.ok) throw new Error('No se pudo consultar YouTube'); return response.json(); })
                 .then(({ videoId }) => {
                   if (!/^[\w-]{11}$/.test(videoId || '')) throw new Error('No se encontró una transmisión pública');
+                  if (!disclosure.classList.contains('is-open')) return;
                   videoFrame.src = `https://www.youtube-nocookie.com/embed/${videoId}?rel=0`;
                   videoFrame.hidden = false;
                   videoFrame.dataset.loaded = 'true';
@@ -368,18 +390,22 @@ body{min-width:320px;background:radial-gradient(ellipse at 10% 24%,rgba(113,76,4
 <style is="global">
 /* Accordion panels are full-width siblings, so only following rows move. */
 .activity-disclosure{display:grid;grid-template-columns:minmax(0,1fr);min-width:0}
+.activity-disclosure{grid-template-rows:auto 0fr;transition:grid-template-rows .42s cubic-bezier(.22,.68,.25,1)}
+.activity-disclosure.is-open{grid-template-rows:auto 1fr}
 .activity-row[data-disclosure-card]{cursor:pointer}
 .activity-trigger{position:absolute;inset:0;z-index:3;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:pointer}
 .activity-trigger:focus-visible{outline:2px solid var(--sand);outline-offset:3px}
 .activity-chevron{position:absolute;right:26px;top:50%;z-index:2;width:12px;height:12px;border-right:2px solid var(--sand);border-bottom:2px solid var(--sand);border-radius:1px;transform:translateY(-75%) rotate(45deg);transition:transform .22s ease}
 .activity-disclosure.is-open .activity-chevron{transform:translateY(-20%) rotate(225deg)}
-.activity-panel{width:100%;min-width:0;padding:14px;border:1px solid var(--line);border-top:0;background:#211a15;box-shadow:0 20px 48px rgba(0,0,0,.25)}
+.activity-panel{width:100%;min-width:0;min-height:0;overflow:hidden;padding:0;border:0;background:#211a15;box-shadow:0 20px 48px rgba(0,0,0,.25);opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .28s ease,transform .38s cubic-bezier(.22,.68,.25,1),padding .38s ease,border-color .38s ease}
+.activity-disclosure.is-open .activity-panel{padding:14px;border:1px solid var(--line);border-top:0;opacity:1;transform:translateY(0);pointer-events:auto}
 .activity-panel[hidden]{display:none}
 .activity-panel [hidden]{display:none!important}
 .activity-panel iframe{display:block;width:100%;height:min(72svh,700px);min-height:460px;border:0;background:#fff}
 .activity-panel iframe[title^="Transmisión"]{height:auto;min-height:0;aspect-ratio:16/9;background:#120f0c}
 .video-embed-state{padding:34px 18px;text-align:center;color:var(--muted);font-size:13px}
 .video-fallback{display:block;width:max-content;max-width:100%;margin:12px auto 4px;color:var(--sand);text-decoration:underline;text-underline-offset:4px}
-@media(max-width:760px){.activity-chevron{right:16px;width:10px;height:10px}.activity-panel{padding:10px}.activity-panel iframe{height:70svh;min-height:380px;max-height:700px}.activity-panel iframe[title^="Transmisión"]{height:auto;min-height:0;aspect-ratio:16/9}}
-@media(max-width:390px){.activity-panel{padding:8px}.activity-panel iframe{min-height:340px}}
+@media(max-width:760px){.activity-chevron{right:16px;width:10px;height:10px}.activity-disclosure.is-open .activity-panel{padding:10px}.activity-panel iframe{height:70svh;min-height:380px;max-height:700px}.activity-panel iframe[title^="Transmisión"]{height:auto;min-height:0;aspect-ratio:16/9}.nav-links{display:flex;max-height:0;overflow:hidden;opacity:0;visibility:hidden;pointer-events:none;padding-top:0;padding-bottom:0;border-bottom:0;transition:max-height .36s cubic-bezier(.22,.68,.25,1),opacity .24s ease,padding .36s ease,visibility 0s linear .36s}.nav-links.nav-open{max-height:240px;opacity:1;visibility:visible;pointer-events:auto;padding-top:13px;padding-bottom:23px;transition:max-height .36s cubic-bezier(.22,.68,.25,1),opacity .24s ease,padding .36s ease,visibility 0s}}
+@media(max-width:390px){.activity-disclosure.is-open .activity-panel{padding:8px}.activity-panel iframe{min-height:340px}}
+@media(prefers-reduced-motion:reduce){.activity-disclosure,.activity-panel,.nav-links{transition:none!important}}
 </style>
