@@ -2,7 +2,7 @@
 
 Sitio institucional de la Iglesia de Dios en Leandro N. Alem, Misiones.
 
-**Publicado:** [iglesia-de-dios-alem.pages.dev](https://iglesia-de-dios-alem.pages.dev)
+**Publicado:** [iglesiadediosalem.pages.dev](https://iglesiadediosalem.pages.dev)
 
 ## Desarrollo
 
